@@ -197,7 +197,7 @@
 
 | 凭证 | 值摘要 | 续期 | 存放 |
 |------|--------|------|------|
-| **概念版账户 cookie** | `token=1abab2e2...;userid=1835587518;dfid=3MJbO42lMtze40ZaEp3LNfQW;t1=d202ad20...;vip_token=;vip_type=0`（2026-09-07 实测：cookie-server 返回 `vip_type=0` = 非VIP，故 viper 三档不可达） | kugou_refresh.sh cron 自动刷新 | cookie-server(:3002/kugou) + `/volume2/dev/data/api-secrets/musicAPI/kugou_token.json` |
+| **概念版账户 cookie** | `token=1abab2e2...;userid=1835587518;dfid=3MJbO42lMtze40ZaEp3LNfQW;t1=d202ad20...;vip_token=;vip_type=0`（2026-09-07 实测：cookie-server 返回 `vip_type=0` = 非VIP，故 viper 三档不可达） | kugou_refresh.sh cron 自动刷新 | cookie-server(:3002/kugou) + `/volume2/dev/data/api-secrets/nas/musicAPI/kugou_token.json` |
 
 ---
 
