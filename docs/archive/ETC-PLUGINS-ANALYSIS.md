@@ -780,7 +780,7 @@ async function getMediaSource(musicItem, quality) {
 | xingmian | `YjJmMjU1ODA2MmJm...NDQwZWQzZTNkMjU5ZA==` | `b2f2558062bf82347065268086f0c090fb30a8916b2227103ed140ed3e3d259d` |
 | xcvts ×3 | `Nzg5OTMzNDRiOWJm...YmEzZDI=` 等 | `78993344b9bf1105655599009cdba3d2` / `ce778eb0d1858edfb4b2071a115f1edf` / `74a67af37f528882616dd35597ea740d` |
 | 317ak | `Wk83NlFKQ0lINVBQSUNKT09YVUg=` | `ZO76QJCIH5PPICJOOXUH` |
-| xianyuw ×2 | `c2stNTc2ZmFkZTQx...ZDkzNzM=` 等 | `<redacted>` / `<redacted>` |
+| xianyuw ×2 | `c2stNTc2ZmFkZTQx...ZDkzNzM=` 等 | `sk-576fade416263b7ff726af354d9d9373` / `sk-018b9f8d80dc1898a2927e8020663d86` |
 | nki ×2 | `MjhmZWNlOTI1NDM5...ZDMxZWY4` 等 | `28fece925439b052792a97989c870ced3803a71c6b534f71e5a53338b2d31ef8` / `c4c4f5fc36bad4cacb98839e14fea40277b35ea2eb1babdad7bbde128400f3b1` |
 | cyapi ×2（明文） | — | `1ffdf5733f5d538760e63d7e46ba17438d9f7b9dfc18c51be1109386fd74c3a1` / `2baf39266d8ef0580aba937245d5bb569fe376f230ff508f1faa0922dc320fe4` |
 | lxmusic | header `X-Request-Key: share-v3`（明文） | `share-v3`（UA `lx-music-request/2.6.0`） |
