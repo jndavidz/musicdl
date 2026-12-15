@@ -1,0 +1,30 @@
+{
+  "docs_subdir_allow": [
+    "adr",
+    "agents",
+    "archive",
+    "plan",
+    "screenshot"
+  ],
+  "docs_root_files_allow": [
+    "*.md",
+    "requirements.txt",
+    "Makefile",
+    "conf.py",
+    "index.rst",
+    "make.bat",
+    "*.png",
+    "*.jpg"
+  ],
+  "skip_paths": [
+    "docs/API.md",
+    "docs/Author.md",
+    "docs/Changelog.md",
+    "docs/Clients.md",
+    "docs/Disclaimer.md",
+    "docs/Install.md",
+    "docs/Playground.md",
+    "docs/Quickstart.md",
+    "docs/Recommend.md"
+  ]
+}

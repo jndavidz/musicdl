@@ -1,6 +1,6 @@
 # docs/ 文档索引
 
-> **分级**：L2 索引（本目录唯一入口）｜**更新**：2026-12-13
+> **分级**：L2 索引（本目录唯一入口）｜**状态**：现行｜**更新**：2026-12-15
 > 本目录**混放两类内容**：**上游官方文档**（readthedocs 构建，见 `index.rst`，**不改、常拉取**）与**本仓自研工作文档**（音乐 API 服务的契约 / 计划 / 证据，不入 sphinx 构建）。
 > 分级口径见 `dev: docs/doc-discipline.md`（全局主本）。**新增 / 改名 / 迁移文档 → 同批更新本索引**；无 pointer 触达 = 不存在。
 > 条目 = 一句话定位（≤60 字）+ 状态；细节回正文读。
@@ -37,7 +37,7 @@
 
 ## 3. 上游（readthedocs · 勿动 · 常拉取）
 
-`index.rst` toctree 引用的 9 篇：`Disclaimer` · `Install` · `Quickstart` · `Clients` · `API` · `Playground` · `Changelog` · `Recommend` · `Author`。
+`index.rst` toctree 引用的官方文档：`Disclaimer` · `Install` · `Quickstart` · `Clients` · `API` · `Playground` · `Changelog` · `Recommend` · `Author`。
 sphinx 构建配套：`index.rst` · `conf.py` · `make.bat` · `Makefile` · `requirements.txt` · `logo.png` · `pikachu.jpg` · `screenshot/`。
 
 **注意区分**：`API.md`（上游 · 核心库 API）与 `API-REFERENCE.md`（自研 · kw-qq-music-api 服务契约）**不是同一份文档**。
