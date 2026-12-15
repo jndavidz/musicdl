@@ -25,6 +25,10 @@
 
 > 文档纪律**不在本仓另立**：全局主本 = `dev: docs/doc-discipline.md`；工作区细则从属篇 = `repos: open-xiaoai/docs/agents/doc-discipline.md`（只加严不放宽）。
 
+## 1.1 仓内相关目录
+
+- [../scripts/subsonic-poc/README.md](../scripts/subsonic-poc/README.md) — 已归档冻结的 Subsonic 门面 / DLNA 代理 POC
+
 ## 2. archive（历史 · 只增不改 · 不得据其判断现状）
 
 | 文档 | 原定位 | 与现行文档的关系 |
