@@ -91,8 +91,3 @@ webgui 同构验证：`XDG_STATE_HOME=$PWD/.state uv run python examples/musicdl
 - 端点 / 协议探测脚本与一次性实验落 `.state/`，不入库。
 - 他人的未提交现场不混入自己的 commit；按文件精确 `git add`；落盘 → commit → push → 开 PR 四级独立授权。
 - 不得引用 `dev: handoff/` 下任何文件。
-
-## 7. Agent skills
-
-- Issue tracker：`.scratch/<feature>/`（`spec.md` + `issues/NN-*.md`），规则见 `docs/agents/issue-tracker.md`。
-- Domain docs：`GLOSSARY.md` + `docs/adr/`，规则见 `docs/agents/domain.md`。

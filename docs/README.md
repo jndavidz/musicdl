@@ -20,8 +20,6 @@
 | [KUWO-ZHENPIN-PROBE.md](KUWO-ZHENPIN-PROBE.md) | 酷我臻品匿名直出探测报告（mflac/kmgg 免会员免 Cookie） | L5 证据 · 2026-11-10 匿名 curl 复测 |
 | [LICENSE-REVIEW.md](LICENSE-REVIEW.md) | 许可与分发工程事实（PolyForm NC vs README 冲突、实际 GPL 组件） | L5 证据 · 2026-10-29 · 非法律意见 |
 | [UPSTREAM-SYNC-SOP.md](UPSTREAM-SYNC-SOP.md) | 上游月度同步 SOP：fetch / 评估 / 合入 / 回推边界 | L1 权威 · 上游发版或每月例行时执行 |
-| [agents/issue-tracker.md](agents/issue-tracker.md) | `.scratch/<feature>/` 任务卡规则（spec + issues） | L0 元文档 · 现行 |
-| [agents/domain.md](agents/domain.md) | 领域文档规则（`GLOSSARY.md` + `docs/adr/`） | L0 元文档 · 现行 |
 
 > 文档纪律**不在本仓另立**：全局主本 = `dev: docs/doc-discipline.md`；工作区细则从属篇 = `repos: open-xiaoai/docs/agents/doc-discipline.md`（只加严不放宽）。
 
