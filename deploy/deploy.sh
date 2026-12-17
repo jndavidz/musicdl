@@ -12,8 +12,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-echo "[0/6] preflight：漂移 + 必填 .env 键检查（仓库为唯一权威）"
-bash deploy/preflight.sh
+echo "[0/6] preflight：漂移 + 必填 .env 键检查（镜像新鲜度在部署后复检）"
+PREFLIGHT_SKIP_IMAGE=1 bash deploy/preflight.sh
 
 NAS="zxsadmin@10.10.10.2"
 NAS_DIR="/volume2/docker/musicdl-api"
@@ -63,6 +63,9 @@ for _ in $(seq 1 12); do
   sleep 5
 done
 [ -z "$ok4" ] && echo "⚠️ webgui 3004 未探活（api 已就绪）；查日志：ssh $NAS '$DOCKER logs --tail 100 musicdl-webgui'"
+
+echo "[7] 复检 preflight（镜像新鲜度 vs 仓库 HEAD）"
+bash deploy/preflight.sh
 
 echo "部署完成。验收命令："
 echo "  .venv/bin/python server/tests/test_smoke.py http://10.10.10.2:3003 --all"
