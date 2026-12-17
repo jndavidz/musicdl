@@ -62,3 +62,7 @@ QUALITY-MATRIX.md ──音质映射──▶ API-REFERENCE.md 对外 quality �
 MUSIC-SOURCES-REGISTRY.md ──端点存活──▶ server/adapters/ 源清单
 KUWO-ZHENPIN-PROBE.md ──臻品探测──▶ QUALITY-MATRIX.md 酷我档位
 ```
+
+## 术语表
+
+- [GLOSSARY.md](../GLOSSARY.md) — 仓库术语与领域词汇表
