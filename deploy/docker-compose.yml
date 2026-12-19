@@ -48,7 +48,7 @@ services:
     environment:
       - MUSICDL_WEBGUI_CONFIG=/cfg/config.json
       - XDG_STATE_HOME=/cfg/state
-      - MUSICDL_WEBGUI_DOWNLOAD_DIR=/music/download       # 覆盖 config.json 内的目录（家庭 PC 路径在容器内无效）
+      - MUSICDL_WEBGUI_DOWNLOAD_DIR=/music/staging/musicdl  # K-02 统一暂存落点（覆盖 config.json 的家庭 PC 路径；容器内 = NAS /volume1/music/staging/musicdl）
       - MUSICDL_WEBGUI_KWQQ_API_BASE=http://127.0.0.1:3003
     depends_on:
       musicdl-api:
