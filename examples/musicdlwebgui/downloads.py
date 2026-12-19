@@ -25,6 +25,8 @@ from library import (get_client, get_lib_downloader, ProgressStub,
                      search_platform_sync, source_policy_allows, enforce_source_policy,
                      SourcePolicyError)
 from outbox import publish_completed as outbox_publish
+from tags import write_basic_tags
+from server.selection import verify_mp3
 
 # in-memory store of the latest search results (key -> SongInfo)
 RESULT_STORE: dict = {}
@@ -502,6 +504,19 @@ class DownloadEngine:
             if item.get('_cancel') or item.get('status') == 'cancelling':
                 raise _Aborted('已取消')
             produced = downloaded[0]
+            # K-02: write mandatory basic tags (title/artist/album) into the staging
+            # file before publishing, so even an un-organized file stays searchable.
+            with contextlib.suppress(Exception):
+                write_basic_tags(produced.save_path, info.song_name, info.singers, info.album)
+            # K-02 / K-01: a manual platform pick is still judged by the SAME quality
+            # re-verification as unified selection. A 320k-tier mp3 whose bytes are
+            # not a real CBR 320k stream is rejected — never transcoded/downgraded.
+            produced_ext = (Path(produced.save_path).suffix.lstrip('.') or ext).lower()
+            if produced_ext == 'mp3' and (str(item.get('quality_tier')) == '320k'
+                                          or task['quality_pref'] == '320k'):
+                vr = verify_mp3(Path(produced.save_path).read_bytes())
+                if not vr['ok']:
+                    raise RuntimeError(f'320k 质量复验未通过: {vr["reason"]}')
             # publish name follows the FINAL bytes (a decrypted mflac/mgg becomes .flac),
             # never the pre-decrypt container extension
             final_ext = (Path(produced.save_path).suffix.lstrip('.') or ext).lower()
@@ -711,3 +726,55 @@ class DownloadEngine:
 
 
 engine = DownloadEngine()
+
+
+def download_unified(artist: str, title: str) -> dict:
+    '''K-02: WebGUI manual download through the unified four-platform 320k
+    capability (K-01). The kwqq-api selects + downloads + re-verifies the bytes;
+    here we only persist them to staging/musicdl with a "歌手 - 歌名 - 专辑 - 平台"
+    name and basic tags, publish atomically, and emit an ORGANIZER-ONLY outbox
+    notice. Never writes a library root (lossless/ or mp3/).'''
+    import base64
+    import unified_select
+
+    sel = unified_select.select_320k(artist, title, return_content=True)
+    content = sel.get('content_base64')
+    if not content:
+        raise RuntimeError('统一选源未返回已校验的内容')
+    data = base64.b64decode(content)
+    vr = verify_mp3(data)
+    if not vr['ok']:
+        raise RuntimeError(f'统一选源内容复验失败: {vr["reason"]}')
+
+    task_id = f'unified-{uuid.uuid4().hex[:10]}'
+    item_id = f'{task_id}-0'
+    tmp = _temp_path(task_id, item_id, 'mp3')
+    tmp.parent.mkdir(parents=True, exist_ok=True)
+    tmp.write_bytes(data)
+    write_basic_tags(tmp, sel.get('title') or title, sel.get('singer') or artist, sel.get('album') or '')
+
+    platform = str(sel.get('platform') or '')
+    song_name, singers, album = sel.get('title') or title, sel.get('singer') or artist, sel.get('album') or ''
+    info = ApiSongInfo(song_name=song_name, singers=singers, album=album, ext='mp3', source=platform)
+    stem = render_stem(SETTINGS['naming_template'], info, platform)
+    final = allocate_path(stem, 'mp3')
+    published = None
+    try:
+        published = publish_atomically(str(tmp), final)
+        with contextlib.suppress(Exception):
+            os.chmod(published, int(os.environ.get('MUSICDL_DOWNLOAD_FILE_MODE', '644'), 8))
+    finally:
+        release_path(final)
+        with contextlib.suppress(Exception):
+            for leftover in list(tmp.parent.glob(f'{tmp.stem}.*')) + [tmp]:
+                if leftover.is_file():
+                    leftover.unlink()
+    size = Path(published).stat().st_size if published and Path(published).exists() else None
+    outbox_publish(task_id=task_id, item_id=item_id,
+                   track_ref=sel.get('track_ref') or {}, path=published,
+                   size_bytes=size, ext='.mp3', quality_tier='320k')
+    return {'task_id': task_id, 'saved_path': published,
+            'filename': Path(published).name if published else '',
+            'platform': platform, 'track_ref': sel.get('track_ref') or {},
+            'quality': sel.get('quality') or {}, 'verified': True,
+            'attempts': sel.get('attempts') or []}

@@ -150,11 +150,11 @@ api_key，不会被同步到 NAS 源码目录。
 验收：`... examples/musicdlwebgui/tests/test_smoke.py http://10.10.10.2:3004`（远程目标时文件系统类断言自动
 `SKIP`，只校验返回路径形状）。
 
-## 下载目录指向群晖（/volume1/music/download）
+## 下载目录指向群晖（/volume1/music/staging/musicdl）
 
 > 仅当 webgui 跑在**其他机器**（如家庭 PC 的 WSL）时才需要挂载；跑在 NAS 容器内直接用卷，无需本节。
 
-`config.json` 默认 `download_dir=/volume1/music/download`。WSL2 需先把群晖同路径挂载进来
+`config.json` 默认 `download_dir=/volume1/music/staging/musicdl`（K-02 统一暂存根）。WSL2 需先把群晖同路径挂载进来
 （挂载点与 NAS 路径一致，配置两端通用）：
 
 ```bash
@@ -173,8 +173,8 @@ sudo bash examples/musicdlwebgui/scripts/mount-nas-music.sh --smb  # 或 SMB 回
 
 ```jsonc
 {
-  "download_dir": "/mnt/d/MusicDL-Downloads",   // 固定下载目录
-  "naming_template": "{artist} - {title} - {album}",
+  "download_dir": "/volume1/music/staging/musicdl",  // 统一暂存根（K-02），不写库根 lossless/ 或 mp3/
+  "naming_template": "{artist} - {title} - {album} - {source}",  // 暂存名含平台 provenance（K-02）
   "quality_pref_default": "lossless_first",     // lossless_first|lossless_only|320k|128k|any
   "dedupe_default": true,                       // 跨平台同曲择优去重
   "save_lrc_sidecar": false,                    // true 时额外保存 .lrc 文件
@@ -196,11 +196,12 @@ sudo bash examples/musicdlwebgui/scripts/mount-nas-music.sh --smb  # 或 SMB 回
 | GET  | `/api/config` · PUT `/api/config` | 读取/更新配置 |
 | POST | `/api/search` | `{keyword, sources: {"qq": 5}}` → 合并结果（含质量档位/大小/时长/来源） |
 | POST | `/api/downloads` | `{keys, quality_pref, dedupe}` → 创建下载任务 |
+| POST | `/api/select320` | `{artist, title, platforms?}` → 走统一四平台 320k 选源（K-01/K-02），落 `staging/musicdl`、写基础标签、只通知整理器 |
 | GET  | `/api/tasks` · `/api/tasks/{id}` | 任务列表/快照 |
 | GET  | `/api/tasks/{id}/events` | SSE 实时进度流 |
 | POST | `/api/tasks/{id}/retry` · DELETE `/api/tasks/{id}` | 单条重试 / 整批取消 |
 | GET  | `/api/stats/dedupe` | dedupe 胜出来源计数（10min 节流落盘 `.state/dedupe_stats.json`，重启恢复；ADR-0001 兜底通道再议数据） |
-| GET  | `/api/outbox` | 已完成下载的 outbox 只读视图（Songloft S-08 消费同一目录） |
+| GET  | `/api/outbox` | 已完成下载的 outbox 只读视图（K-02：`notify=organizer`、`ingest=false`，只通知整理器，不直接触发 Songloft 扫描入库） |
 | GET  | `/healthz` | 存活探针 |
 
 ## 设计说明（库耦合契约）
@@ -234,8 +235,9 @@ sudo bash examples/musicdlwebgui/scripts/mount-nas-music.sh --smb  # 或 SMB 回
 - **原子发布 + outbox（K-05）**：下载先写同文件系统隔离目录 `<download_dir>/.tmp/`（中间件/加密件
   同样隔离），完成后单次 `os.replace` 发布到库根目录；发布路径必须位于下载根内（防穿越），目标
   已存在即中止。成功后写有界 outbox（默认 `<download_dir>/.outbox`，`completed-<id>.json`，
-  上限 500 条、按 mtime 淘汰）供 Songloft S-08 幂等增量扫描：同一条完成事件重复发布只产生一个文件，
-  中断的下载不会在库里留下半文件。`GET /api/outbox` 可只读查看。
+  上限 500 条、按 mtime 淘汰）。K-02 起每条通知带 `notify=organizer` / `ingest=false`：**只通知整理器入口，
+  不再直接触发 Songloft 扫描入库**；同一条完成事件重复发布只产生一个文件，中断的下载不会在库里留下半文件。
+  `GET /api/outbox` 可只读查看。
 - **有界队列**：`max_queued_items`（默认 200）限制跨任务未完成条目总数，超出时创建任务返回 503。
 
 ## 冒烟测试

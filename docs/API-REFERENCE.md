@@ -443,6 +443,25 @@ GET /{source}/search?type=mv&keywords=<关键词>&page=<从 1 起>&limit=<默认
 
 ---
 
+### 4.13 POST /v1/select320 — 统一四平台 320k 选源与校验下载（K-01）
+
+统一音乐库专题（架构裁决 `repos: open-xiaoai/docs/plan/unified-music-library-architecture-20261219.md`）。
+Songloft 点播触发下载与 musicdl WebGUI 手动下载共用**同一能力**，不各自实现选源。
+
+- 请求 `{artist, title, return_content?}`：平台固定为酷狗→网易云→酷我→QQ（调用方不可收窄/改序，
+  避免绕过四平台要求）；`return_content=true` 时附 `content_base64`（已复验字节）。
+- 流程：规范化（去首尾/连续空格、NFKC 全半角、大小写归一）后**歌手+歌名精确匹配**；排除括号后缀
+  Live/伴奏/翻唱/Remix/铃声版等变体；元数据筛真实 CBR 320k MP3（300–340kbps、采样率 44100/48000/32000、
+  时长合理）；下载后复验实际帧码率/采样率/完整性（不达标依次换下一平台候选）；**不转码、不降码率冒充 320k**。
+- 成功：`data.status=selected` + `platform`/`track_ref`/`download.url`/`quality`（实测码率/采样率/时长/大小）/
+  `name`/`singer`/`album`/`verified=true`/`attempts`（逐平台留痕）。来源平台作为 provenance 保留在结果。
+- **业务未命中**：HTTP 200 + `code=404`，`data.status=miss` + `attempts`（四平台无精确命中或无合格 320k）。
+- **上游故障**：真实 HTTP 502 + `code=502`，`data.status=fault` + `faults`（与未命中明确区分）；
+  若故障源带 429 节流，响应沿用 §4.10 的 `X-RateLimit-Scope: upstream` + `Retry-After` 头。
+- 下载器为可注入 seam（`app.state.selection_downloader`），离线 fake 源即可覆盖全部分支。
+
+---
+
 ## 5. 透传端点（酷狗/网易云全量能力）
 
 ```
@@ -642,6 +661,7 @@ server/tests/test_smoke.py <url> [--auth K:] # 冒烟默认档（含 netease 与
 
 | 日期 | 版本 | 变更 |
 |------|------|------|
+| 2026-12-19 | 1.23 | +`POST /v1/select320`（统一四平台 320k 选源 + 校验下载，K-01）：规范化精确匹配歌手+歌名、排除版本变体、元数据筛真实 CBR 320k、下载后复验码率/采样率/完整性、按平台顺序回退、业务未命中(404)与上游故障(502)明确区分、provenance 与实测质量保留、attempts 留痕；下载器为可注入 seam。Songloft 点播下载与 WebGUI 手动下载共用该能力 |
 | 2026-11-07 | 1.22 | 评论四源补齐（qq/kuwo 新实现，netease/kugou 收敛）：`/{source}/comments` 同一入口、同一参数、同一 `CommentsData`；四源 adapter 同名 `music_comments`，参数拼装/时间换算/分页/回搜匹配抽到 `base.py` 公共 helper。`CommentEntry` 增加 `replies`（恒为数组，能力不支持时为空）。QQ 走 `musicu.fcg GetHotCommentList`（`BizId` 必须字符串；mid/标题回查数字 songid，`SubComments` 出回复）；酷我走 `ncomment.kuwo.cn/com.s`；酷狗支持 FileHash→MixSongID 回查（此前要求数字 id）；migu/qianqian/bilibili 仍 501。 |
 | 2026-11-07 | 1.21 | 数据侧两项：①`CommentEntry` 新增 `create_time`（Unix 秒）+ `create_time_text`（netease `time` 毫秒换算；kugou `addtime` 文本按东八区解析、解析不出才落 text）；②`/{source}/song/info` 新增 `credits:{lyricist[],composer[],arranger[]}`（六源均无独立 credits 接口 → 统一从歌词头部署名行解析；netease/qq/kugou/kuwo/migu 常规可用，qianqian 仅限搜索行内带歌词 URL 的曲目；支持一行双位、全角/半角冒号、多值切分去重、剔除佚名/未知占位；空字段返回空数组、不写 null，无署名行时键缺省，空结果不占 24h 缓存）。既有字段名与形状均未改动 |
 | 2026-11-06 | 1.20 | +`/{source}/search?type=mv`（MV/视频搜索：`data={source,type,keywords,page,total,items}`，item 与 §4.11 MvItem 同构、`url` 恒 null，点击后按 `id` 走 `/mv` 现取；`type=music` 默认行为与歌曲搜索字段完全不变；migu/qianqian/bilibili 501）。`id` 口径对齐 `/mv?id=`：netease=mvid、qq=mid、kugou=FileHash、kuwo=在架 MV id。**酷我 MV 更正**：上一版判"无匿名通道"不成立——匿名通道在 `m.kuwo.cn/newh5app/wapi/**`（`www.kuwo.cn/api/**` 被 WAF 恒回 `The request is illegal!`，前端 Secret 算法复刻无效）；但酷我已把**歌曲关联 MV 全量下线**（`mvpayinfo.vid` 走 `playUrl` 恒 `code:-1001`），故 `/{source}/mv` 改从**在架 MV 目录**（9 分类 `mvList` ≈2400 条，直链全可播）取址；MV 搜索按目录本地检索，从源头保证"搜到的都能点开" |

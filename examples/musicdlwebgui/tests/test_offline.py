@@ -402,6 +402,71 @@ check('retried item is not swallowed by the winding-down sibling',
       _retried['status'] == 'success', f"status={_retried['status']} error={_retried.get('error')}")
 check('the winding-down sibling stays cancelled', _sibling['status'] == 'cancelling')
 
+# ---- J: K-02 unified selection -> staging landing / naming / tags / organizer outbox ----
+print('[J] K-02 unified selection staging landing')
+import base64  # noqa: E402
+import unified_select  # noqa: E402
+from mutagen.mp3 import MP3 as MutagenMP3  # noqa: E402
+from mutagen.id3 import ID3 as MutagenID3  # noqa: E402
+
+
+def _fake_320k_bytes(frames=30):
+    bidx, sidx = 14, 0  # 320kbps, 44100Hz
+    flen = 144 * 320 * 1000 // 44100
+    frame = bytes([0xFF, 0xFB, (bidx << 4) | (sidx << 2), 0x00]) + b'\x00' * (flen - 4)
+    return frame * frames
+
+
+_fake_payload = _fake_320k_bytes()
+_fake_sel = {'status': 'selected', 'platform': 'netease',
+             'track_ref': {'source': 'netease', 'id': 'u-1', 'extra': {}},
+             'title': '统一选源曲', 'singer': '测试歌手', 'album': '测试专辑',
+             'cover': '', 'quality': {'bitrate_kbps': 320, 'sample_rate_hz': 44100},
+             'verified': True, 'attempts': [],
+             'content_base64': base64.b64encode(_fake_payload).decode('ascii')}
+unified_select.select_320k = lambda artist, title, return_content=True: _fake_sel
+_old_template = config.SETTINGS['naming_template']
+config.SETTINGS['naming_template'] = '{artist} - {title} - {album} - {source}'
+
+st, body = api(base, '/api/select320', 'POST', {'artist': '测试歌手', 'title': '统一选源曲'})
+data = body.get('data') or {}
+check('unified select endpoint succeeds', st == 200 and body.get('code') == 200, f'code={body.get("code")}')
+saved = Path(data.get('saved_path') or '')
+check('unified download lands in staging/musicdl root (test download_dir)',
+      saved.is_file() and saved.parent == DL_DIR.resolve(), str(saved))
+check('staging name is 歌手 - 歌名 - 专辑 - 平台',
+      saved.stem == '测试歌手 - 统一选源曲 - 测试专辑 - 网易自', saved.stem)
+check('source platform is provenance in name only, not a library path',
+      'lossless' not in str(saved) and '/mp3/' not in str(saved), str(saved))
+id3 = MutagenID3(str(saved))
+check('basic tags title/artist/album written',
+      '统一选源曲' in str(id3.get('TIT2'))
+      and '测试歌手' in str(id3.get('TPE1'))
+      and '测试专辑' in str(id3.get('TALB')),
+      f'tags={dict(id3)}')
+check('unified file is readable 320k mp3', MutagenMP3(str(saved)).info.bitrate == 320000)
+entries_after = outbox.list_entries()
+organizer_note = next((e for e in entries_after if e.get('notify') == 'organizer'), None)
+check('outbox notifies organizer only, never ingest',
+      organizer_note is not None and organizer_note.get('ingest') is False,
+      f'note={organizer_note}')
+check('outbox notice carries unified TrackRef identity',
+      (organizer_note or {}).get('track_ref', {}).get('id') == 'u-1')
+check('no library-root file written by unified path',
+      not list(DL_DIR.glob('lossless/*')) and not list(DL_DIR.glob('mp3/*')))
+
+# upstream fault semantics survive the webgui client (not flattened to 500)
+def _raise_502(artist, title, return_content=True):
+    raise unified_select.UnifiedSelectError(502, 'upstream failure', {'status': 'fault'})
+
+
+unified_select.select_320k = _raise_502
+st, body = api(base, '/api/select320', 'POST', {'artist': '测试歌手', 'title': '统一选源曲'})
+check('unified fault keeps code=502 (not flattened to 500)',
+      st == 200 and body.get('code') == 502 and (body.get('data') or {}).get('status') == 'fault',
+      f'code={body.get("code")}')
+config.SETTINGS['naming_template'] = _old_template
+
 server.should_exit = True
 
 # ---- G: inbound auth ----

@@ -55,7 +55,9 @@ import quality
 from kwqq_api import api_online, api_resolve_into
 from library import kuwo_vip_enabled, search_platform_sync
 from downloads import (engine, RESULT_STORE, STORE_LOCK, CapacityError,
-                       DEDUPE_STATS, DEDUPE_STATS_LOCK, load_dedupe_stats, save_dedupe_stats)
+                       DEDUPE_STATS, DEDUPE_STATS_LOCK, load_dedupe_stats, save_dedupe_stats,
+                       download_unified)
+from unified_select import UnifiedSelectError
 from library import SourcePolicyError
 from outbox import list_entries as outbox_entries, outbox_dir
 
@@ -134,6 +136,11 @@ class DownloadBody(BaseModel):
 
 class RetryBody(BaseModel):
     item_id: str
+
+
+class UnifiedSelectBody(BaseModel):
+    artist: str = Field(..., min_length=1, max_length=120)
+    title: str = Field(..., min_length=1, max_length=200)
 
 
 class ResolveBody(BaseModel):
@@ -365,6 +372,21 @@ async def create_download(body: DownloadBody):
     except Exception as err:
         return JSONResponse({'code': 500, 'msg': f'{type(err).__name__}: {err}'}, status_code=500)
     return {'code': 200, 'msg': 'ok', 'data': snapshot}
+
+
+@app.post('/api/select320')
+async def unified_download(body: UnifiedSelectBody):
+    '''K-02: manual download via the unified four-platform 320k capability (K-01).
+       Business miss (404) / upstream fault (502) pass through with their semantics;
+       the file lands in staging/musicdl and only the organizer is notified.'''
+    loop = asyncio.get_running_loop()
+    try:
+        result = await loop.run_in_executor(None, download_unified, body.artist, body.title)
+    except UnifiedSelectError as err:
+        return JSONResponse({'code': err.code, 'msg': err.msg, 'data': err.data}, status_code=200)
+    except Exception as err:
+        return JSONResponse({'code': 500, 'msg': f'{type(err).__name__}: {err}'}, status_code=200)
+    return {'code': 200, 'msg': 'ok', 'data': result}
 
 
 @app.get('/api/tasks')

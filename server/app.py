@@ -23,6 +23,7 @@ from fastapi.responses import Response, JSONResponse
 from prometheus_client import CONTENT_TYPE_LATEST
 
 from server.config import settings, get_settings
+from server import selection
 from server.cache import TTLCache
 from server.parsers_health import ParserHealth
 from server.envelope import ok, err, envelope
@@ -32,7 +33,7 @@ from server.auth import install_auth
 from server.metrics import Metrics
 from server.ratelimit import install_ratelimit
 from server.scopes import ScopeRegistry, ScopeDenied
-from server.routes import resolve, kugou_vip, passthrough, playback, browse
+from server.routes import resolve, kugou_vip, passthrough, playback, browse, selection as selection_route
 
 
 async def healthz(request: Request):
@@ -93,6 +94,7 @@ def create_app(st=None) -> FastAPI:
     app.state.scopes = ScopeRegistry(st.service_tokens, download_key=st.api_key,
                                      default_generation=st.credential_generation)
     app.state.adapters = {}
+    app.state.selection_downloader = selection.default_downloader  # injectable seam for offline tests
     app.state.metrics = Metrics()
 
     app.add_middleware(CORSMiddleware, allow_origins=['*'], allow_credentials=False, allow_methods=['*'], allow_headers=['*'])
@@ -155,6 +157,7 @@ def create_app(st=None) -> FastAPI:
     R('/{source}/album/detail', browse.album_detail, methods=['GET'], response_model=Envelope, summary='browse: album detail by id (P9b)')
     R('/{source}/import/item', browse.import_item, methods=['GET'], response_model=Envelope, summary='browse: import single by urlLike (P9c)')
     R('/{source}/import/sheet', browse.import_sheet, methods=['GET'], response_model=Envelope, summary='browse: import sheet by urlLike (P9c)')
+    R('/v1/select320', selection_route.select320, methods=['POST'], response_model=Envelope, summary='unified four-platform 320k MP3 selection + verified download')
     R('/v2/playback/resolve', playback.resolve, methods=['POST'], response_model=Envelope, summary='v2 managed playback: TrackRef -> resolved candidate')
     R('/v2/cache/invalidate', playback.invalidate, methods=['POST'], response_model=Envelope, summary='v2 scoped invalidation of one cached candidate')
     R('/kugou/vip/day', kugou_vip.vip_day, methods=['POST'], summary='claim today concept listening VIP')

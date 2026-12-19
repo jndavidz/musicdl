@@ -1,14 +1,16 @@
 '''
 Function:
-    Bounded completed-download outbox for Songloft's idempotent incremental scan
-    (S-08). One JSON file per completed item, named by a stable hash of the
-    identity + published path, so re-publishing the same completion is a no-op
-    and a retry never produces a duplicate event.
+    Bounded completed-download outbox (K-02). One JSON file per completed item,
+    named by a stable hash of identity + published path, so re-publishing the same
+    completion is a no-op and a retry never produces a duplicate event.
 Notes:
-    - the outbox lives next to the library but is never scanned as media;
+    - K-02: entries target the ORGANIZER only (notify='organizer', ingest=false).
+      A completion never directly triggers Songloft's library scan/ingest; the
+      organizer decides promotion. Old S-08 consumers must key on `notify`.
+    - the outbox lives next to the staging area but is never scanned as media;
     - entries carry identity + published path + size, never URLs, cookies or ekeys;
     - the directory is bounded: once it exceeds MAX_ENTRIES the oldest entries are
-      dropped (Songloft is expected to consume and remove them).
+      dropped (the organizer is expected to consume and remove them).
 '''
 import os
 import json
@@ -42,6 +44,8 @@ def publish_completed(*, task_id: str, item_id: str, track_ref: dict, path: str,
         eid = entry_id(task_id, item_id, path, size_bytes)
         target = outbox_dir()
         payload = {'event': 'download.completed', 'id': eid,
+                   # K-02: organizer-only notice; never a direct Songloft scan/ingest trigger
+                   'notify': 'organizer', 'ingest': False,
                    'task_id': task_id, 'item_id': item_id,
                    'track_ref': dict(track_ref or {}),
                    'path': str(path), 'filename': Path(path).name,

@@ -21,13 +21,17 @@ REPO_ROOT = _REPO_ROOT
 CONFIG_PATH = Path(os.environ.get('MUSICDL_WEBGUI_CONFIG', MODULE_DIR / 'config.json'))
 
 DEFAULT_CONFIG = {
-    'download_dir': '/mnt/d/MusicDL-Downloads',
+    # K-02 unified library: all downloads land in the musicdl staging subdir,
+    # never in a library root. Overridable by env / config for dev deployments.
+    'download_dir': '/volume1/music/staging/musicdl',
     'host': '127.0.0.1',
     'port': 3004,
     'concurrency': 3,
     'search_timeout_s': 90,
     'max_limit_per_source': 30,
-    'naming_template': '{artist} - {title} - {album}',
+    # K-02 staging name: "歌手 - 歌名 - 专辑 - 平台" (source platform is provenance
+    # in the staging name only; final library paths never carry it).
+    'naming_template': '{artist} - {title} - {album} - {source}',
     'quality_pref_default': 'lossless_first',
     'dedupe_default': True,
     'quality_guard': True,

@@ -9,7 +9,7 @@
 
 | 文档 | 定位 | 状态 |
 |---|---|---|
-| [API-REFERENCE.md](API-REFERENCE.md) | 对外接口契约：认证、响应包裹语义、各源能力、配置运维 | L1 权威 · v1.22（含 v2 托管播放契约） |
+| [API-REFERENCE.md](API-REFERENCE.md) | 对外接口契约：认证、响应包裹语义、各源能力、配置运维 | L1 权威 · v1.23（含 v2 托管播放 + 统一 320k 选源契约） |
 | [QUALITY-MATRIX.md](QUALITY-MATRIX.md) | 四平台 + 咪咕/千千全部音质档位总册（命名 / 私有参数 / 实测规格） | L1 权威 · 改 QUALITY 映射时同步更新 |
 | [MUSIC-SOURCES-REGISTRY.md](MUSIC-SOURCES-REGISTRY.md) | 全部解析端点 / 凭证 / 密钥存活台账（含失效条目） | L1 权威 · 每次探测后更新状态列 |
 | [KUWO-QQ-API-SERVER-PLAN.md](KUWO-QQ-API-SERVER-PLAN.md) | 主计划与设计决策记录（阶段 0-3 执行记录） | L3 计划 · 阶段 4 插件对接未启动 |
