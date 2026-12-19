@@ -25,7 +25,7 @@ from library import (get_client, get_lib_downloader, ProgressStub,
                      search_platform_sync, source_policy_allows, enforce_source_policy,
                      SourcePolicyError)
 from outbox import publish_completed as outbox_publish
-from tags import write_basic_tags
+from tags import write_basic_tags, write_source_metadata, remove_source_metadata
 from server.selection import verify_mp3
 
 # in-memory store of the latest search results (key -> SongInfo)
@@ -523,7 +523,16 @@ class DownloadEngine:
             info.ext = final_ext
             stem = render_stem(SETTINGS['naming_template'], info, pid)
             save_path = allocate_path(stem, final_ext)
-            published = publish_atomically(produced.save_path, save_path)
+            # K-02/S-02 integration: deterministic source metadata sidecar
+            # (<audio>.meta.json) supplies missing required tags (track fallback=1)
+            # to the Songloft organizer; written before atomic audio publish.
+            write_source_metadata(save_path, title=info.song_name, artist=info.singers,
+                                  album=info.album, platform=pid, source='musicdl')
+            try:
+                published = publish_atomically(produced.save_path, save_path)
+            except Exception:
+                remove_source_metadata(save_path)
+                raise
             # 容器内以 root 写 Synology 共享会得到 000 权限（ACL 生效），其他服务读不到 → 显式放开
             with contextlib.suppress(Exception):
                 os.chmod(published, int(os.environ.get('MUSICDL_DOWNLOAD_FILE_MODE', '644'), 8))
@@ -759,11 +768,17 @@ def download_unified(artist: str, title: str) -> dict:
     stem = render_stem(SETTINGS['naming_template'], info, platform)
     final = allocate_path(stem, 'mp3')
     published = None
+    # K-02/S-02 integration sidecar: deterministic source metadata for the
+    # Songloft organizer (track fallback=1 when the audio has no track tag).
+    write_source_metadata(final, title=song_name, artist=singers, album=album,
+                          platform=platform, source='musicdl')
     try:
         published = publish_atomically(str(tmp), final)
         with contextlib.suppress(Exception):
             os.chmod(published, int(os.environ.get('MUSICDL_DOWNLOAD_FILE_MODE', '644'), 8))
     finally:
+        if not published:
+            remove_source_metadata(final)
         release_path(final)
         with contextlib.suppress(Exception):
             for leftover in list(tmp.parent.glob(f'{tmp.stem}.*')) + [tmp]:

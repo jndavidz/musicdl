@@ -186,6 +186,11 @@ saved = Path(item.get('saved_path') or '')
 check('published inside the download root', saved.is_file() and saved.parent == DL_DIR.resolve(),
       str(saved))
 check('readable multi-segment name', ' - ' in saved.stem, saved.stem)
+_manual_sidecar = json.loads(Path(str(saved) + '.meta.json').read_text(encoding='utf-8'))
+check('manual download writes source-metadata sidecar with track fallback',
+      _manual_sidecar.get('track') == '1' and _manual_sidecar.get('title') == '尾戒'
+      and _manual_sidecar.get('platform') == 'kuwo'
+      and _manual_sidecar.get('source') == 'musicdl', str(_manual_sidecar))
 check('no partial files left in the temp dir', not any((DL_DIR / '.tmp').glob('*'))
       if (DL_DIR / '.tmp').is_dir() else True)
 entries = outbox.list_entries()
@@ -445,6 +450,12 @@ check('basic tags title/artist/album written',
       and '测试专辑' in str(id3.get('TALB')),
       f'tags={dict(id3)}')
 check('unified file is readable 320k mp3', MutagenMP3(str(saved)).info.bitrate == 320000)
+_sidecar = json.loads(Path(str(saved) + '.meta.json').read_text(encoding='utf-8'))
+check('unified download writes deterministic source-metadata sidecar',
+      _sidecar.get('track') == '1' and _sidecar.get('title') == '统一选源曲'
+      and _sidecar.get('artist') == '测试歌手' and _sidecar.get('album') == '测试专辑'
+      and _sidecar.get('platform') == 'netease' and _sidecar.get('source') == 'musicdl',
+      str(_sidecar))
 entries_after = outbox.list_entries()
 organizer_note = next((e for e in entries_after if e.get('notify') == 'organizer'), None)
 check('outbox notifies organizer only, never ingest',

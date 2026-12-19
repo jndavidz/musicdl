@@ -196,7 +196,7 @@ sudo bash examples/musicdlwebgui/scripts/mount-nas-music.sh --smb  # 或 SMB 回
 | GET  | `/api/config` · PUT `/api/config` | 读取/更新配置 |
 | POST | `/api/search` | `{keyword, sources: {"qq": 5}}` → 合并结果（含质量档位/大小/时长/来源） |
 | POST | `/api/downloads` | `{keys, quality_pref, dedupe}` → 创建下载任务 |
-| POST | `/api/select320` | `{artist, title, platforms?}` → 走统一四平台 320k 选源（K-01/K-02），落 `staging/musicdl`、写基础标签、只通知整理器 |
+| POST | `/api/select320` | `{artist, title, platforms?}` → 走统一四平台 320k 选源（K-01/K-02），落 `staging/musicdl`、写基础标签与 `<file>.meta.json`（含确定性 track 兜底 1，供 Songloft 整理器补全）、只通知整理器 |
 | GET  | `/api/tasks` · `/api/tasks/{id}` | 任务列表/快照 |
 | GET  | `/api/tasks/{id}/events` | SSE 实时进度流 |
 | POST | `/api/tasks/{id}/retry` · DELETE `/api/tasks/{id}` | 单条重试 / 整批取消 |
