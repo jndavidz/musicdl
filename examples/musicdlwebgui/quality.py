@@ -28,7 +28,7 @@ QUALITY_PREF_RANKS = {
 # 音质规格表 (每分钟体积 MB/min), 用于分级与假质量清洗:
 #   母带级 24bit/192kHz FLAC : 45-70 | 高解析 24bit/96kHz : 20-35
 #   CD 16bit/44.1kHz FLAC    : 5-10  | HQ 320kbps mp3 : ~2.34 | PQ 128kbps : ~0.9
-#   档位定性基准（2026-09-07 docs/QUALITY-MATRIX.md）: 母带 = 24bit & ≥96kHz；
+#   档位定性基准（2026-09-07 docs/reference/QUALITY-MATRIX.md）: 母带 = 24bit & ≥96kHz；
 #   24bit/48kHz 仅入门级 Hi-Res（千千 rate=3000 上限即此），酷我 master(20900kmflac)
 #   实测 192k/24bit ~39.8-41.7 MB/min 落在本表 42 阈之下，webgui 判级由显式档位/channels 修正。
 # 音质规格表 v2 (每分钟体积 MB/min), calibrated against real downloads (2026-08,

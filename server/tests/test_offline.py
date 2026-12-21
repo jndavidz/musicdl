@@ -312,7 +312,7 @@ else:
     check('webgui/server kuwo tag tables consistent', False,
           f'extract failed: webgui={bool(webgui_tier)} server={bool(server_tag)}')
 
-# ---- section 5b: musicpay zhenpin probe parser (2026-11-10, docs/KUWO-ZHENPIN-PROBE.md §2) ----
+# ---- section 5b: musicpay zhenpin probe parser (2026-11-10, docs/evidence/KUWO-ZHENPIN-PROBE.md §2) ----
 from server.adapters.kuwo import KuwoAdapter
 
 _NMI = ('level:ff,bitrate:2000,format:flac,size:52.83Mb;'

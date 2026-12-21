@@ -20,9 +20,9 @@
    - `musicdl/` 库层冲突 = 本仓库加过的文件（liuyunidc FLAC 解锁、Hi-Fi 过滤、stage-1 base、`search_metadata` 契约接口等）——**上游改动优先，本仓库增强以"只加不改"重放**（新文件或纯追加块，见 AGENTS.md 库层新文件模式）。
    - `server/`、`examples/musicdlwebgui/` 是本仓库领地，上游不应触碰；出现冲突即说明上游动了同名文件，逐处人工判断。
 
-3. **端点台账同步**：上游引入/更换的解析端点逐个登记进 `docs/MUSIC-SOURCES-REGISTRY.md`（状态列标"随上游 v2.x 引入，未实测"），可探测的顺手探测后更新状态。
+3. **端点台账同步**：上游引入/更换的解析端点逐个登记进 `docs/evidence/MUSIC-SOURCES-REGISTRY.md`（状态列标"随上游 v2.x 引入，未实测"），可探测的顺手探测后更新状态。
 
-4. **双轨冒烟**：离线 + live 默认档全 PASS 本机收工；若上游动了音质表/解析链结构 → 追加 `docs/QUALITY-MATRIX.md` 对照检查。
+4. **双轨冒烟**：离线 + live 默认档全 PASS 本机收工；若上游动了音质表/解析链结构 → 追加 `docs/reference/QUALITY-MATRIX.md` 对照检查。
 
 5. **NAS 部署 + `--all` 验收**：WSL 内 `bash deploy/deploy.sh`（本地构建 → 传镜像 → compose up），然后
    `XDG_STATE_HOME=$PWD/.state .venv/bin/python server/tests/test_smoke.py http://10.10.10.2:3003 --all`；
@@ -38,4 +38,4 @@ merge 后问题发现于部署前：`git reset --hard ORIG_HEAD`（未 push 时�
 ## 关联
 
 - 凭证：push 失败走 `D:\_work\dev\docs\repos\git-credentials.md`
-- 分支治理定案：`docs/KUWO-QQ-API-SERVER-PLAN.md`（单分支治理节）
+- 分支治理定案：`docs/plan/KUWO-QQ-API-SERVER-PLAN.md`（单分支治理节）

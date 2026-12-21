@@ -1,7 +1,7 @@
 # kw-qq-music-api
 
 自托管酷我+QQ音乐 API 服务，基于 musicdl（hifi 分支解析链）+ FastAPI，单容器双源。
-计划与决策记录见仓库根 `docs/KUWO-QQ-API-SERVER-PLAN.md`。
+计划与决策记录见仓库根 `docs/plan/KUWO-QQ-API-SERVER-PLAN.md`。
 
 ## 端点
 
@@ -106,7 +106,7 @@ compose 位于 `deploy/docker-compose.yml`（NAS 侧 `/volume2/docker/musicdl-ap
 ⚠️ 容器 root 写 Synology 共享会得到 `000` 权限（ACL 生效），webgui 落盘后显式 `chmod 644`
 （`MUSICDL_DOWNLOAD_FILE_MODE` 可调），否则 Lyrion 等下游消费方读不到。
 
-**部署现状注记（2026-10-27）**：NAS 侧实际运行 compose 的 `ENABLE_LOSSLESS=true`（无损档在 NAS 上是活的，含 master/surround51 加密档），与仓库 compose 默认 `false` 不同——以 NAS compose 为准，修改后需同步本注记与 `docs/QUALITY-MATRIX.md` / `docs/API-REFERENCE.md`。
+**部署现状注记（2026-10-27）**：NAS 侧实际运行 compose 的 `ENABLE_LOSSLESS=true`（无损档在 NAS 上是活的，含 master/surround51 加密档），与仓库 compose 默认 `false` 不同——以 NAS compose 为准，修改后需同步本注记与 `docs/reference/QUALITY-MATRIX.md` / `docs/reference/API-REFERENCE.md`。
 
 **Grafana / Prometheus 对接**（dashboard 16110）：Prometheus 抓取任务（NAS 内网来源免 key）：
 

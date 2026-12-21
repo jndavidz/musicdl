@@ -63,7 +63,7 @@ class KuwoAdapter(SourceAdapter):
 
     '''official anonymous direct link via nmobi plain-text API (structured JSON, no silent downgrade).
        Verified live 2026-08-12: br=320kmp3 -> bitrate 320 exactly; br=2000kflac -> flac 2000.
-       Zhenpin tiers (2026-09-07 probe, docs/KUWO-ZHENPIN-PROBE.md): anonymous, no cookie;
+       Zhenpin tiers (2026-09-07 probe, docs/evidence/KUWO-ZHENPIN-PROBE.md): anonymous, no cookie;
        br=20900kmflac -> 192k/24bit/2ch mflac+ekey; br=20501kmflac -> 44.1k/16bit/6ch mflac+ekey.'''
     def _nmobi_direct(self, song_id: str, br: str):
         import json as _json
@@ -78,7 +78,7 @@ class KuwoAdapter(SourceAdapter):
         return {'url': cdn, 'bitrate': bitrate, 'duration_s': int(data['duration']) if data.get('duration') else None,
                 'format': data.get('format'), 'ekey': data.get('ekey') or None}
 
-    '''zhenpin (臻品) tier table — anonymous, verified 2026-09-07, see docs/KUWO-ZHENPIN-PROBE.md.
+    '''zhenpin (臻品) tier table — anonymous, verified 2026-09-07, see docs/evidence/KUWO-ZHENPIN-PROBE.md.
        master=192k/24bit/2ch · flac=CD 44.1k/16bit/2ch · surround51=44.1k/16bit/6ch.
        NOTE the `m` prefix: `20900kflac` (no m) silently downgrades to 128k mp3.'''
     ZHENPIN_BR = {
@@ -88,7 +88,7 @@ class KuwoAdapter(SourceAdapter):
     }
     ZHENPIN_EXTS = {'mflac': 'flac', 'mgg': 'ogg'}  # post-decrypt container per native format
 
-    '''music.pay 臻品预检（2026-11-10 探测定案，docs/KUWO-ZHENPIN-PROBE.md §2）：
+    '''music.pay 臻品预检（2026-11-10 探测定案，docs/evidence/KUWO-ZHENPIN-PROBE.md §2）：
        N_MINFO 含 level:zply ⇔ 20900kmflac 可匿名直出母带（4 首对照含反向全命中），
        zpga501 同理对应 20501kmflac。端点匿名零 Cookie、批量 ids 一次多首、
        ~10KB/首 ~60ms——与 nmobi 并行双发时被主路径（~120ms）完全遮蔽。'''
@@ -249,7 +249,7 @@ class KuwoAdapter(SourceAdapter):
         return {'url': status.get('download_url') or url, 'ext': status.get('ext')}
 
     '''quality routing per plan §3.4 (revised by stage-0 spike + 2026-08-12 endpoint probe;
-       + zhenpin tiers 2026-09-07, docs/KUWO-ZHENPIN-PROBE.md; + musicpay probe 2026-11-10):
+       + zhenpin tiers 2026-09-07, docs/evidence/KUWO-ZHENPIN-PROBE.md; + musicpay probe 2026-11-10):
        - master/surround51: musicpay N_MINFO probe (parallel with nmobi; cache-hit no-level
          skips the doomed request entirely) -> nmobi zhenpin br (anonymous, mflac+ekey) -> decrypt to flac
        - flac/hires: nmobi 2000kflac first (ENABLE_LOSSLESS gate), then third-party chain
@@ -775,7 +775,7 @@ class KuwoAdapter(SourceAdapter):
         return {'page': page, 'is_end': (page - 1) * limit + len(songs) >= total,
                 'total': total, 'items': items, 'meta': meta}
 
-    '''MV（2026-11-06 现网实测，见 docs/MUSIC-SOURCES-REGISTRY.md §12.3）：
+    '''MV（2026-11-06 现网实测，见 docs/evidence/MUSIC-SOURCES-REGISTRY.md §12.3）：
        匿名网关 m.kuwo.cn/newh5app/wapi/**（www.kuwo.cn/api/** 对本机 IP 恒 "The request is illegal!"，
        Secret 复刻无效；wapi 前缀无需 Cookie/预热即可通过）。
 

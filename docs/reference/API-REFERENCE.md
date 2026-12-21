@@ -1,8 +1,8 @@
 # kw-qq-music-api 接口开发文档
 
-> 版本：1.22 · 更新：2026-11-07 · 源码分支：`api-server`（musicdl 仓库）
+> 版本：1.23 · 更新：2026-12-19 · 源码分支：`api-server`（musicdl 仓库）
 > 服务定位：自托管多源音乐 API —— **六源解析**（酷我/QQ/千千/咪咕/网易云/酷狗）+ **两容器全量曲库透传**（网易云/酷狗生态全覆盖）
-> 计划与决策：见 `docs/KUWO-QQ-API-SERVER-PLAN.md`；快速上手见 `server/README.md`
+> 计划与决策：见 `docs/plan/KUWO-QQ-API-SERVER-PLAN.md`；快速上手见 `server/README.md`
 
 ---
 
@@ -101,7 +101,7 @@ item 结构：`{id, name, singer, album, ext, size_bytes, duration_s, cover, sou
 
 成功 data 字段：`{url, ext, bitrate_kbps(如实), size_bytes, duration_s, verified, parser, elapsed_ms, headers, ekey}`。
 **bilibili 源的 `headers` 必须传给播放器**（CDN 校验 Referer，缺了 403）：`{"Referer": "www.bilibili.com", "User-Agent": "..."}`。其他源 headers 通常为空。
-**音质路由**：MusicFree 四档：low→128k 全源；standard→192k（网易 level=higher 实测 192kbps；其余源无原生 192k 档回落 320k——酷我 192kmp3 为假档实测降 128 故向上就近）；high→320k 全源；super 封顶 320k（QQ 第三方链尽力而为，若上游给 flac 则响应 quality 如实标注）。auto/320k 封顶 320kbps（netease 经 MUSIC_U 可出 exhigh=320k）；flac/hires/master/surround51 受 `ENABLE_LOSSLESS` 门控（默认 false→403）。各源通道：酷我 nmobi 直出（320k/flac/**master=20900kmflac 匿名 192k/24bit**）→mobi.s→第三方链；QQ 第三方链(vkeys…)→元力→3e0；千千 tracklink（rate=3000 实测真 FLAC：48k/24bit 入门 Hi-Res 与 44.1k/16bit CD 逐曲不定，无母带）；咪咕 listen-url(HQ/SQ)（**匿名 SQ/ZQ 实测为假无损**——URL 200 可下但实为降档 MP3）；网易 ncm-api(level)；酷狗 kugou-api(quality)（**酷狗无 hires 参数**，high=24bit/44.1k 即高解析位阶；viper 三档需超级VIP，当前不可达）。各平台规格详见 docs/QUALITY-MATRIX.md。
+**音质路由**：MusicFree 四档：low→128k 全源；standard→192k（网易 level=higher 实测 192kbps；其余源无原生 192k 档回落 320k——酷我 192kmp3 为假档实测降 128 故向上就近）；high→320k 全源；super 封顶 320k（QQ 第三方链尽力而为，若上游给 flac 则响应 quality 如实标注）。auto/320k 封顶 320kbps（netease 经 MUSIC_U 可出 exhigh=320k）；flac/hires/master/surround51 受 `ENABLE_LOSSLESS` 门控（默认 false→403）。各源通道：酷我 nmobi 直出（320k/flac/**master=20900kmflac 匿名 192k/24bit**）→mobi.s→第三方链；QQ 第三方链(vkeys…)→元力→3e0；千千 tracklink（rate=3000 实测真 FLAC：48k/24bit 入门 Hi-Res 与 44.1k/16bit CD 逐曲不定，无母带）；咪咕 listen-url(HQ/SQ)（**匿名 SQ/ZQ 实测为假无损**——URL 200 可下但实为降档 MP3）；网易 ncm-api(level)；酷狗 kugou-api(quality)（**酷狗无 hires 参数**，high=24bit/44.1k 即高解析位阶；viper 三档需超级VIP，当前不可达）。各平台规格详见 docs/reference/QUALITY-MATRIX.md。
 **酷我 master/surround51 专属**：`ext=mflac` 且携带 `ekey`（QMC 密钥）——`url` 指向**加密**容器，消费方须用 `KuwoQmcDecryptor`（`scripts/kuwo_qmc_decryptor.py`）解密得到明文 flac（192k/24bit 或 44.1k/16bit/6ch）；明文档位无 `ekey` 字段。仅酷我源支持这两档，其他源按各自能力回落。
 
 ### 4.3 GET /{source}/song/info · GET /{source}/lyric

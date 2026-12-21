@@ -167,7 +167,7 @@ class MvData(BaseModel):
 class SearchMvData(BaseModel):
     '''MV 搜索契约（`GET /{source}/search?type=mv`）：只换 items 形状，不改歌曲搜索字段。
        type 固定回显 'mv'；items 与 MvItem 同构，url 恒为 None（点击后再走 /{source}/mv?id= 现取），
-       id 是该源 MV 端点可直接接收的 id（详见 docs/API-REFERENCE.md §4.12）。'''
+       id 是该源 MV 端点可直接接收的 id（详见 docs/reference/API-REFERENCE.md §4.12）。'''
     source: str
     type: str = 'mv'
     keywords: str

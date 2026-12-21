@@ -15,7 +15,7 @@
 | `master` | 上游镜像（`upstream` = CharlesPikachu/musicdl）；历史快照，**落后上游，暂不随上游更新** |
 | tag `archive/hifi` | 已归档前库层增强分支，勿在其上开发 |
 
-同步上游：在 `api-server` 上 `git fetch upstream && git merge upstream/master`（单分支治理）；SOP 见 `docs/UPSTREAM-SYNC-SOP.md`。
+同步上游：在 `api-server` 上 `git fetch upstream && git merge upstream/master`（单分支治理）；SOP 见 `docs/plan/UPSTREAM-SYNC-SOP.md`。
 
 ## 2. 开发与验证循环
 
@@ -47,7 +47,7 @@ webgui 同构验证：`XDG_STATE_HOME=$PWD/.state uv run python examples/musicdl
 
 ## 3. 关键不变量（违反会静默破坏解析链或行为契约）
 
-- **Cookie 与第三方解析链互斥**：musicdl 源客户端一旦带 Cookie，第三方解析链 `_parsewiththirdpartapis` 直接返回空结果 → 酷我 / QQ 走**零 Cookie** 官方匿名端点；酷狗反向：`kugou-api` 容器必须自带概念版账户 Cookie 才出链接。缘由见 `docs/KUWO-QQ-API-SERVER-PLAN.md`「关键洞察：by-id 快路径几乎零成本实现」节。
+- **Cookie 与第三方解析链互斥**：musicdl 源客户端一旦带 Cookie，第三方解析链 `_parsewiththirdpartapis` 直接返回空结果 → 酷我 / QQ 走**零 Cookie** 官方匿名端点；酷狗反向：`kugou-api` 容器必须自带概念版账户 Cookie 才出链接。缘由见 `docs/plan/KUWO-QQ-API-SERVER-PLAN.md`「关键洞察：by-id 快路径几乎零成本实现」节。
 - **二段式**：API 搜索只发单次元数据请求（`SourceAdapter.search_items`）；直链解析只发生在按 id 调 `/song/url` 时；整条 API 路径绕开 `client.search()`。
 - **音质封顶且如实**：无损档开关 `ENABLE_LOSSLESS`（生产 true；插件场景封顶 320k）；响应永远返回**实测**的 `ext` / `bitrate_kbps` / `size_bytes`。
 - **并发模型**：阻塞调用一律经 `asyncio.to_thread` + 每源信号量 + 硬超时（`SourceAdapter.run`）；进程内 TTL 缓存一致性依赖 `workers=1`。
@@ -57,23 +57,23 @@ webgui 同构验证：`XDG_STATE_HOME=$PWD/.state uv run python examples/musicdl
 1. 写 `server/adapters/<key>.py`：继承 `SourceAdapter`，实现 `_build_client()`（优先复用 `musicdl/modules/sources/` 现成客户端类；走第三方链的源须零 Cookie）、`_search_raw()`、`item_from_raw()`、`song_url()`。
 2. 注册一处：`server/adapters/__init__.py` 的 `ADAPTER_CLASSES`（`config.SOURCES` 由它派生）。
 3. `server/tests/test_smoke.py` 补该源检查项。
-4. 文档三处：`docs/API-REFERENCE.md` 补源与接口说明；新引入的上游端点登记进 `docs/MUSIC-SOURCES-REGISTRY.md`；有取舍决策时记入 `docs/KUWO-QQ-API-SERVER-PLAN.md` 或新开 ADR。
+4. 文档三处：`docs/reference/API-REFERENCE.md` 补源与接口说明；新引入的上游端点登记进 `docs/evidence/MUSIC-SOURCES-REGISTRY.md`；有取舍决策时记入 `docs/plan/KUWO-QQ-API-SERVER-PLAN.md` 或新开 ADR。
 5. 起服务 → 冒烟全 PASS → conventional commits 提交。
 
 ## 5. 任务路由（命中先读，再动手）
 
 | 场景 | 先读 |
 |---|---|
-| 改任何路由语义 / 认证 / 响应包裹 | `docs/API-REFERENCE.md` |
+| 改任何路由语义 / 认证 / 响应包裹 | `docs/reference/API-REFERENCE.md` |
 | 改配置 / 部署 / 环境变量 | `server/README.md` |
-| 改任何 QUALITY 映射 / 新增档位 | `docs/QUALITY-MATRIX.md` |
-| 探测端点 / 凭证存活 | `docs/MUSIC-SOURCES-REGISTRY.md` |
-| 想知道「为什么这么设计」 | `docs/KUWO-QQ-API-SERVER-PLAN.md` |
-| 许可 / 分发 / 合规 | `docs/LICENSE-REVIEW.md` |
-| 上游发版 / 例行同步 | `docs/UPSTREAM-SYNC-SOP.md` |
+| 改任何 QUALITY 映射 / 新增档位 | `docs/reference/QUALITY-MATRIX.md` |
+| 探测端点 / 凭证存活 | `docs/evidence/MUSIC-SOURCES-REGISTRY.md` |
+| 想知道「为什么这么设计」 | `docs/plan/KUWO-QQ-API-SERVER-PLAN.md` |
+| 许可 / 分发 / 合规 | `repos: open-xiaoai/docs/plan/pending-followups/closed-md-202611.md` §许可澄清（2026-10-30 定案） |
+| 上游发版 / 例行同步 | `docs/plan/UPSTREAM-SYNC-SOP.md` |
 | 改 webgui | `examples/musicdlwebgui/README.md` |
 | 规划 API 消费方 / 服务强化 | `dev: docs/projects/MUSICDL/music-ecosystem-roadmap.md` |
-| 查「还剩什么 / 在等什么」 | `repos: open-xiaoai/docs/plan/pending-followups.md` MD 区；本仓 `docs/plan/OPEN-ITEMS.md` 是墓碑 |
+| 查「还剩什么 / 在等什么」 | `repos: open-xiaoai/docs/plan/pending-followups.md` MD 区（本仓已完成项已迁出） |
 | 改 API 契约 / 新增源时检查消费方 | `repos: songloft/`（kwqq 音源插件在 `repos: songloft/plugins/src/kwqq/`） |
 
 文档索引：`docs/README.md`（自研 vs 上游归属在此判定）；新增 / 改名 / 迁移文档同批更新索引。

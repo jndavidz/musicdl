@@ -25,7 +25,7 @@ _Avoid_: 适配器模式（泛称）
 _Avoid_: tmp、运行目录
 
 **音质档位（quality tier）**:
-跨源统一的档位语义：128k / 192k / 320k / flac / hires / master / surround51 / auto。总册见 `docs/QUALITY-MATRIX.md`；服务端归一/白名单/守卫收敛在 `server/quality.py`（ADR-0003）。192k = 有真档用真档（netease higher），否则 snap 到不低于请求档的最近档。
+跨源统一的档位语义：128k / 192k / 320k / flac / hires / master / surround51 / auto。总册见 `docs/reference/QUALITY-MATRIX.md`；服务端归一/白名单/守卫收敛在 `server/quality.py`（ADR-0003）。192k = 有真档用真档（netease higher），否则 snap 到不低于请求档的最近档。
 _Avoid_: 音质等级、码率档（泛称）
 
 **兜底通道（fallback channel）**:

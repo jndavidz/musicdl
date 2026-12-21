@@ -33,7 +33,7 @@ uv run python examples/musicdlwebgui/app.py            # 默认 http://127.0.0.1
 
 ## 混合架构：kwqq-API 六源 + 进程内库
 
-自 `api-server` 分支的 kw-qq-music-api（`docs/API-REFERENCE.md`）上线后，webgui 采用双后端：
+自 `api-server` 分支的 kw-qq-music-api（`docs/reference/API-REFERENCE.md`）上线后，webgui 采用双后端：
 
 | 分组 | 平台 | 后端 | 特点 |
 |------|------|------|------|
@@ -92,7 +92,7 @@ uv run python examples/musicdlwebgui/app.py            # 默认 http://127.0.0.1
 > 说明：webgui 的音质偏好下拉**仅对 kwqq-API 六源生效**（下发 quality 参数）；直连与聚合源
 > 由 musicdl 库固定按最高→最低档序解析，偏好只影响结果排序与择优。
 
-### 实测能力矩阵 v4（2026-08 采样 + 2026-09-07 四平台无损参数实测，详见 docs/QUALITY-MATRIX.md）
+### 实测能力矩阵 v4（2026-08 采样 + 2026-09-07 四平台无损参数实测，详见 docs/reference/QUALITY-MATRIX.md）
 
 | 渠道 | 请求的最高档 | 实测交付上限 (MB/min) | 高解析(17-42) | 母带(≥42) |
 |------|------------|---------------------|:---:|:---:|
@@ -111,7 +111,7 @@ uv run python examples/musicdlwebgui/app.py            # 默认 http://127.0.0.1
 要点：
 - **严格母带已实测命中：酷我 master（20900kmflac，2026-09-07 匿名直出 192k/24bit）**。
   「网易云·直连」37.8 与「QQ HR」40.8 仍为按规格推定的准母带（24bit 转制）。
-  分级体系按实测体积如实标注，不信任上游档名（见 docs/QUALITY-MATRIX.md）。
+  分级体系按实测体积如实标注，不信任上游档名（见 docs/reference/QUALITY-MATRIX.md）。
   ⚠️ 注意：直连通道的高 mbpm 样本多为翻唱/重制版本；同曲严格对照证实 QQ 双通道
   字节级一致、网易官方在架曲目仅「自有」可解（直连搜索不含官方版权版本）。
 - 高解析的稳定来源：**酷狗 high（24bit/44.1k，概念版 Cookie 免 VIP，2026-09-07 实测）**、

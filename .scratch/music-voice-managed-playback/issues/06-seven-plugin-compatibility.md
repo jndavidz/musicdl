@@ -38,8 +38,8 @@ External blocked by: open-xiaoai B-05/B-06，Songloft S-03（跨区联调）（�
   兼容链拒绝非 mp3；B站 cid/page 进 TrackRef（多分 P 展开保留身份、身份缺失明确报错、v1 路径回传
   cid/page），咪咕 copyrightId 必带；v2 解析不带平台 cookie（身份只由 TrackRef 表达）；官方元数据/
   歌词/榜单/评论直连全部保留，未迁移项见清单。
-  文档：姊妹仓 `docs/PLUGIN-COMPAT.md`（方法清单 / 未迁移项 / 许可开放项）、`docs/API-REFERENCE.md`
-  §4.6–4.10 + 变更记录、`docs/QUALITY-MATRIX.md`、ADR-0004。
+  文档：姊妹仓 `docs/PLUGIN-COMPAT.md`（方法清单 / 未迁移项 / 许可开放项）、`docs/reference/API-REFERENCE.md`
+  §4.6–4.10 + 变更记录、`docs/reference/QUALITY-MATRIX.md`、ADR-0004。
   证据：`node tests/run.js` 152 项 PASS（TrackRef 往返、分 P、AAC、FLAC 最终失败、非 MP3、业务 404、
   429 备用 host 零请求、网络故障切 host、v1 分 P、v2 不带 cookie）；`node shared/build.js` 后产物与
   源码一致（diff 无残留）；commits `5cde8ed` + `de4a6db`（musicfree-plugins）。

@@ -2,7 +2,7 @@
 Function:
     Unified response envelope: {"code", "msg", "data", "timestamp"}.
     Business miss = HTTP 200 + code 403/404; upstream fault = real 502/504 status
-    (contract: docs/API-REFERENCE.md).
+    (contract: docs/reference/API-REFERENCE.md).
 '''
 import time
 from fastapi.responses import JSONResponse

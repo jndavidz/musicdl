@@ -11,7 +11,7 @@ from .bilibili import BilibiliAdapter
 from .deezer import DeezerAdapter
 
 # deezer adapter kept as experimental: its third-party resolver sites are currently
-# unreachable (2026-08-23) and the official stream is encrypted — see docs/API-REFERENCE.md
+# unreachable (2026-08-23) and the official stream is encrypted — see docs/reference/API-REFERENCE.md
 # To re-enable: add 'deezer': DeezerAdapter to ADAPTER_CLASSES below (SOURCES derives).
 # gdstudio: see adapters/gdstudio.py header (same procedure).
 ADAPTER_CLASSES = {'kuwo': KuwoAdapter, 'qq': QQAdapter, 'qianqian': QianqianAdapter, 'migu': MiguAdapter, 'netease': NeteaseAdapter, 'kugou': KugouAdapter,

@@ -18,6 +18,6 @@
 
 ## Consequences
 
-- 新增/修改档位从"改四层"变为"改 module 一处 + adapter 参数映射一行 + docs/QUALITY-MATRIX.md 文档"。
+- 新增/修改档位从"改四层"变为"改 module 一处 + adapter 参数映射一行 + docs/reference/QUALITY-MATRIX.md 文档"。
 - 库层 37 处假无损守卫**不在**收编范围（upstream churn，另行评估）。
 - 192k 语义统一：有真 192k 档的源用真档（netease→higher），否则 snap 到最近的不低于 192k 的档（多数源→320k）；bilibili 白名单补 192k→320k（行为收紧：不再落 auto）。

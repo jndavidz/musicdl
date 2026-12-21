@@ -3,7 +3,9 @@
     "adr",
     "agents",
     "archive",
+    "evidence",
     "plan",
+    "reference",
     "screenshot"
   ],
   "docs_root_files_allow": [
@@ -26,6 +28,6 @@
     "docs/Playground.md",
     "docs/Quickstart.md",
     "docs/Recommend.md",
-    "docs/archive/ETC-PLUGINS-ANALYSIS.md"
+    "docs/evidence/ETC-PLUGINS-ANALYSIS.md"
   ]
 }

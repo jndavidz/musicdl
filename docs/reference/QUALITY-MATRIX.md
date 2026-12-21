@@ -3,7 +3,7 @@
 > 覆盖范围：酷我 / QQ / 酷狗 / 网易云四大平台 + 咪咕 / 千千两个补充源，**全部音质档位**的官方命名、私有参数、获取参数、实测规格。
 > 维护规则：改任何 adapter 的 QUALITY 映射或新增档位时**同步更新本表**；探明新档位时在「状态」列标注实测日期。
 > 参数来源：`musicdl/modules/utils/{neteaseutils,kugouutils,qqutils}.py`、`musicdl/modules/sources/{kuwo,qq,kugou,netease,migu,qianqian}.py`、`server/adapters/*.py`（逐行核对，非记忆）；规格列均为**下载真实文件解析头字节**的实测值（fLaC/OggS/ID3 magic），非官方宣传值。
-> 建档：2026-09-07 · 关联文档：`API-REFERENCE.md §4.2`（对外 quality 参数）、`MUSIC-SOURCES-REGISTRY.md`（端点存活台账）、`KUWO-ZHENPIN-PROBE.md`（酷我臻品探测全记录）
+> 建档：2026-09-07 · 关联文档：`docs/reference/API-REFERENCE.md §4.2`（对外 quality 参数）、`docs/evidence/MUSIC-SOURCES-REGISTRY.md`（端点存活台账）、`docs/evidence/KUWO-ZHENPIN-PROBE.md`（酷我臻品探测全记录）
 
 ---
 
@@ -85,7 +85,7 @@
 | 中品 | `192kmp3` | mp3 | ✗ | 实降 128 | ❌ |
 | 标准 | `128kmp3` | mp3 | ✗ | 128kbps | ✅ |
 
-- **获取参数**：`GET nmobi.kuwo.cn/mobi.s?f=web&source=kwplayerhd_ar_4.3.0.8_tianbao_T1A_qirui.apk&user=0&type=convert_url_with_sign&rid={rid}&br={br}`（全匿名，详见 KUWO-ZHENPIN-PROBE.md）
+- **获取参数**：`GET nmobi.kuwo.cn/mobi.s?f=web&source=kwplayerhd_ar_4.3.0.8_tianbao_T1A_qirui.apk&user=0&type=convert_url_with_sign&rid={rid}&br={br}`（全匿名，详见 docs/evidence/KUWO-ZHENPIN-PROBE.md）
 - **命名陷阱**：臻品档必须带 `m` 前缀（kmflac/kmgg）；漏 m 静默降 128k
 - **adapter 映射**：`server/adapters/kuwo.py ZHENPIN_BR = {'master':'20900kmflac','surround51':'20501kmflac','flac':'2000kflac'}`
 - **本服务对应**：master / surround51 / flac / 320k / 128k
@@ -94,7 +94,7 @@
 **坑位（均实测）**：
 1. `2000kflac` ≠ 2000kbps，实测 ~1647kbps（CD 抓轨水平）
 2. `10000kflac`/`20000kzp`/`22000kmgg`/`25000kmmp4` 均非有效档（降档或回落）
-3. **不存在独立 96kHz br 参数**：官方宣传"至臻音质2.0=96kHz"，但实测 `9600kmflac`/`96000kmflac`/`96kmflac`/`96khmflac`/`19200kmflac`/`192khmflac`/`10000kflac` 等 9 个候选全部被服务端忽略、回退该曲默认臻品档；《晴天》`20900kmflac` 解密实测 192000Hz。**真实采样率由服务端按曲库母带源下发**（有的 192k、有的更低、无源则降 128k/mp3）。详见 KUWO-ZHENPIN-PROBE.md §5.5
+3. **不存在独立 96kHz br 参数**：官方宣传"至臻音质2.0=96kHz"，但实测 `9600kmflac`/`96000kmflac`/`96kmflac`/`96khmflac`/`19200kmflac`/`192khmflac`/`10000kflac` 等 9 个候选全部被服务端忽略、回退该曲默认臻品档；《晴天》`20900kmflac` 解密实测 192000Hz。**真实采样率由服务端按曲库母带源下发**（有的 192k、有的更低、无源则降 128k/mp3）。详见 docs/evidence/KUWO-ZHENPIN-PROBE.md §5.5
 
 ### 2.2 QQ 音乐（Tencent）
 

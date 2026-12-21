@@ -78,9 +78,9 @@
 
 | 端点 | 音质 | 鉴权 | 状态 | 集成 |
 |------|------|------|------|------|
-| **`nmobi.kuwo.cn/mobi.s?f=web&type=convert_url_with_sign&rid=&br=`** | 精确档位（320kmp3→真320；2000kflac→无损；**20900kmflac→192k/24bit母带+ekey**；**20501kmflac→44.1k/16bit/6ch全景声+ekey**） | 无 | ✅ 主力直出 ~120ms 不降档；臻品档 2026-09-07 探明（详见 `KUWO-ZHENPIN-PROBE.md`） | 🟢 |
+| **`nmobi.kuwo.cn/mobi.s?f=web&type=convert_url_with_sign&rid=&br=`** | 精确档位（320kmp3→真320；2000kflac→无损；**20900kmflac→192k/24bit母带+ekey**；**20501kmflac→44.1k/16bit/6ch全景声+ekey**） | 无 | ✅ 主力直出 ~120ms 不降档；臻品档 2026-09-07 探明（详见 `docs/evidence/KUWO-ZHENPIN-PROBE.md`） | 🟢 |
 | `mobi.kuwo.cn/mobi.s?f=kuwo&q=<des加密>`（convert_url2） | 会静默降档 | 无（内置密钥 ylzsxkwm） | ✅ 备胎 | 🟢 |
-| `musicpay.kuwo.cn/music.pay?newver=3&op=query&action=play&ids=` | 臻品档位元数据（N_MINFO/audio[]/token） | 无 | ✅ 2026-09-07 探明：匿名报价单，op 必须 `query`、id 参数必须 `ids`；**2026-11-10 复测存活且支持批量 ids（逗号分隔一次多首）**，`N_MINFO 含 zply ⇔ 20900kmflac 可直出`判据 4 首对照全命中（含反向：无 zply 实降 100k ogg），详见 `KUWO-ZHENPIN-PROBE.md` §2 | 🟢 |
+| `musicpay.kuwo.cn/music.pay?newver=3&op=query&action=play&ids=` | 臻品档位元数据（N_MINFO/audio[]/token） | 无 | ✅ 2026-09-07 探明：匿名报价单，op 必须 `query`、id 参数必须 `ids`；**2026-11-10 复测存活且支持批量 ids（逗号分隔一次多首）**，`N_MINFO 含 zply ⇔ 20900kmflac 可直出`判据 4 首对照全命中（含反向：无 zply 实降 100k ogg），详见 `docs/evidence/KUWO-ZHENPIN-PROBE.md` §2 | 🟢 |
 | `music.nxinxz.com/kw.php?id=&level=` | lossless/exhigh/standard | 无 | ✅ 稳定 | 🟢 第三方链 |
 | **`music.haitangw.cc/music/kw.php?id=&level=`**（⚠️ 插件内置 /music1/ 为死路径） | lossless=FLAC / exhigh=320k | 无 | ✅ 2026-08-23 修正路径后可用 | 🟢 兜底 |
 | `kw-api.cenguigui.cn/?id=&level=` | lossless | 无 | ⚠️ 连接失败（间歇） | 🟢 musicdl l2 |
@@ -94,7 +94,7 @@
 
 ### 2.3 臻品（ZhenPin）匿名直出与鉴权结论
 
-2026-09-07 全量探测（详见 `KUWO-ZHENPIN-PROBE.md`）：
+2026-09-07 全量探测（详见 `docs/evidence/KUWO-ZHENPIN-PROBE.md`）：
 
 | br 参数 | 规格 | ekey | 可用 |
 |---|---|---|---|
@@ -269,8 +269,8 @@
 
 | 平台 | 通道 | 鉴权 | 音质 | 状态 |
 |------|------|------|------|------|
-| 咪咕 | `search_all.do` + `listen-url/h5/v2.4`（XOR 解密 MAGIC abcd01）+ listenSong.do 模板 | 匿名 | HQ 320k 可靠；**匿名 SQ/ZQ 为假无损（实下 3.9MB MP3，真无损需会员 Cookie）**——规格详见 QUALITY-MATRIX.md §2.5 | ✅ 已集成（无损档仅名义） |
-| 千千 | `91q.com/v1/search` + `/v1/song/tracklink`（MD5 签名 appid） | 匿名 | rate=3000 真 FLAC（48k/24bit 入门 Hi-Res 与 44.1k/16bit CD 逐曲不定；**无母带能力**；周杰伦/邓紫棋等热门曲整缺）——规格详见 QUALITY-MATRIX.md §2.6 | ✅ 已集成 |
+| 咪咕 | `search_all.do` + `listen-url/h5/v2.4`（XOR 解密 MAGIC abcd01）+ listenSong.do 模板 | 匿名 | HQ 320k 可靠；**匿名 SQ/ZQ 为假无损（实下 3.9MB MP3，真无损需会员 Cookie）**——规格详见 docs/reference/QUALITY-MATRIX.md §2.5 | ✅ 已集成（无损档仅名义） |
+| 千千 | `91q.com/v1/search` + `/v1/song/tracklink`（MD5 签名 appid） | 匿名 | rate=3000 真 FLAC（48k/24bit 入门 Hi-Res 与 44.1k/16bit CD 逐曲不定；**无母带能力**；周杰伦/邓紫棋等热门曲整缺）——规格详见 docs/reference/QUALITY-MATRIX.md §2.6 | ✅ 已集成 |
 
 ---
 
@@ -392,7 +392,7 @@
 
 门面：`GET /{source}/mv?id=<歌曲 id>&title=&artist=` → `data{id,source,url,cover,duration_s,quality[,items]}`；无 MV 一律 HTTP 200 + `url:null`（不做 404/空对象）。质量归一枚举 `ld|sd|hd|fhd`（按实测高度：≤300 ld / ≤480 sd / ≤720 hd / >720 fhd）。**四源实测全为 mp4 直链，无 m3u8 通道**（kuwo 无分档，`quality:null`）。
 
-**MV 搜索通道（`GET /{source}/search?type=mv`，契约见 `docs/API-REFERENCE.md` §4.12）**
+**MV 搜索通道（`GET /{source}/search?type=mv`，契约见 `docs/reference/API-REFERENCE.md` §4.12）**
 
 | 源 | 通道 | `id` 口径（接 `/mv?id=`） | 状态 |
 |---|---|---|---|
@@ -435,7 +435,7 @@
 
 ## 13. 元数据通道 —— 评论发布时间 / 词曲编曲（2026-11-07 全量只读实测）
 
-门面契约见 `docs/API-REFERENCE.md` §4.3（`credits`）与 §5.1c（`create_time`）。探测脚本在 `.state/probe_times.py` / `probe_kugou.py` / `probe_credits*.py`。
+门面契约见 `docs/reference/API-REFERENCE.md` §4.3（`credits`）与 §5.1c（`create_time`）。探测脚本在 `.state/probe_times.py` / `probe_kugou.py` / `probe_credits*.py`。
 
 **评论时段（2026-11-07 v1.22 四源全量实测，王菲《季候风》同一首歌）**
 

@@ -212,7 +212,7 @@ class KuwoMusicClient(BaseMusicClient):
     def _parsewiththirdpartapis(self, search_result: dict, request_overrides: dict = None):
         if self.default_cookies or request_overrides.get('cookies'): return SongInfo(source=self.source)
         # chain membership is explicit (empty tier list = disabled); per-parser status
-        # lives in docs/MUSIC-SOURCES-REGISTRY.md. Don't reintroduce [:0] slicing.
+        # lives in docs/evidence/MUSIC-SOURCES-REGISTRY.md. Don't reintroduce [:0] slicing.
         l1_parser_funcs: list = []  # svip tier: ccwu disabled
         l2_parser_funcs = [self._parsewithnxinxzapi, self._parsewithhaitangwapi, self._parsewithxcloudvapi, ] # vip
         l3_parser_funcs: list = []  # invalid or unstable accounts: lxmusic / yyy001 / gdstudio disabled

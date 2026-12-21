@@ -319,4 +319,4 @@ webgui 的 lossless 区（5-10 上下，<17）——**它就是 CD 无损，不�
 - `scripts/kuwo_qmc_decryptor.py` — QMC/mflac/mgg 解密器（本方案核心依赖）
 - `server/adapters/kuwo.py` — 落地点（`_nmobi_direct` 加 br 参数即可复用）
 - `examples/musicdlwebgui/app.py` — 解密调用范式与音质判级
-- `docs/MUSIC-SOURCES-REGISTRY.md` — 台账，需补录臻品档位（本文档 §1.2）
+- `docs/evidence/MUSIC-SOURCES-REGISTRY.md` — 台账，需补录臻品档位（本文档 §1.2）
