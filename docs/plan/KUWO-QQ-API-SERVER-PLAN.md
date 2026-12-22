@@ -1,7 +1,7 @@
 # musicdl → 酷我+QQ音乐 自托管 API 服务计划（kw-qq-music-api）
 
 > 创建日期：2026-08-12
-> 前置文档（已归档至 `docs/archive/`）：`docs/archive/MUSICFREE-API-PLAN.md`（v3，MusicFree 插件向）、`docs/archive/MUSICFREE-API-PLAN-REVIEW.md`、`docs/evidence/ETC-PLUGINS-ANALYSIS.md`、`docs/evidence/YUANLI-V1.2.0-PLUGIN-API.md`
+> 前置文档（已归档至 `docs/archive/`）：`docs/archive/MUSICFREE-API-PLAN.md`（v3，MusicFree 插件向）、`docs/archive/MUSICFREE-API-PLAN-REVIEW.md`、`dev: docs/media/music/history/ETC-PLUGINS-ANALYSIS.md`、`docs/evidence/YUANLI-V1.2.0-PLUGIN-API.md`
 > 决策记录：端点风格 = 仿 kugou/netease RESTful；部署形态 = 单服务双源单端口；首要消费者 = MusicFree 插件（kuwo.js / qq.js）
 
 ---
@@ -252,7 +252,7 @@ MusicFree 插件协议中 `getMediaSource(musicItem, quality)` 的 `quality` 为
 
 ### 阶段 5：运维增强（后续迭代）
 
-- [x] 5.a **备用端点池探测与集成**（2026-08-12，基于 `docs/evidence/ETC-PLUGINS-ANALYSIS.md` §4.1 总表 + `docs/evidence/YUANLI-V1.2.0-PLUGIN-API.md` 实测复核）：
+- [x] 5.a **备用端点池探测与集成**（2026-08-12，基于 `dev: docs/media/music/history/ETC-PLUGINS-ANALYSIS.md` §4.1 总表 + `docs/evidence/YUANLI-V1.2.0-PLUGIN-API.md` 实测复核）：
 
 | 候选端点（报告 08-07 标注可用） | 08-12 复测 | 处置 |
 |--------------------------------|-----------|------|
@@ -273,7 +273,7 @@ MusicFree 插件协议中 `getMediaSource(musicItem, quality)` 的 `quality` 为
 
 | 风险 | 等级 | 对策 |
 |------|------|------|
-| 第三方公共 parser 失效/限流（最大风险） | 高 | 多 parser 顺序 fallback 已内置；健康度统计快速感知；`docs/evidence/ETC-PLUGINS-ANALYSIS.md` 备选端点池随时补充；极端情况给 liuyunidc/vkeys 类私有端点换卡密 |
+| 第三方公共 parser 失效/限流（最大风险） | 高 | 多 parser 顺序 fallback 已内置；健康度统计快速感知；`dev: docs/media/music/history/ETC-PLUGINS-ANALYSIS.md` 备选端点池随时补充；极端情况给 liuyunidc/vkeys 类私有端点换卡密 |
 | CDN 直链短时效 | 中 | 10min TTL + 插件 no-cache 实时取；`download_url` 返回的是重定向后最终 URL，播放器直连 |
 | `nmobi/mobi.s`、`GetVkey` 匿名策略变动 | 中 | 低档路由失败自动回退第三方链，功能不中断 |
 | NAS 内存压力（DS416play 8G，已跑多容器） | 低 | Python 单容器常驻 ≈150–250MB；workers=1；无后台线程常驻任务 |

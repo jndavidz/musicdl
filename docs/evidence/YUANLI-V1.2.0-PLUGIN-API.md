@@ -4,7 +4,7 @@
 > 分析对象：`etc/musicfree/元力QQ v1.2.0.js`、`etc/musicfree/元力KW v1.2.0.js`
 > 分析方法：Node `vm` 沙箱加载混淆插件 → 插桩 axios 捕获每个方法的**精确请求**（URL/参数/请求头）→ 再用真实 axios 端到端实测返回格式
 > 用途：MusicFree 插件开发参考；musicdl 端点盘点
-> 相关文档：`ETC-PLUGINS-ANALYSIS.md` §4.1 表 #19/#20、P-15b 小节
+> 相关文档：`dev: docs/media/music/history/ETC-PLUGINS-ANALYSIS.md` §4.1 表 #19/#20、P-15b 小节
 
 ---
 

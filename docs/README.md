@@ -27,7 +27,7 @@
 |---|---|---|
 | [evidence/MUSIC-SOURCES-REGISTRY.md](evidence/MUSIC-SOURCES-REGISTRY.md) | 全部解析端点 / 凭证 / 密钥存活台账（含失效条目） | L1 权威 · 每次探测后更新状态列 |
 | [evidence/KUWO-ZHENPIN-PROBE.md](evidence/KUWO-ZHENPIN-PROBE.md) | 酷我臻品匿名直出探测报告（mflac/kmgg 免会员免 Cookie） | L5 证据 · 2026-11-10 匿名 curl 复测 |
-| [evidence/ETC-PLUGINS-ANALYSIS.md](evidence/ETC-PLUGINS-ANALYSIS.md) | 23 个 MusicFree 参考插件深度解析（端点 / 密钥 / 音质范式） | 端点情报库；阶段 5.a 已复用并复测 |
+| `dev: docs/media/music/history/ETC-PLUGINS-ANALYSIS.md` | 23 个 MusicFree 参考插件深度解析（已迁出本仓至 dev history，附新旧编号映射） | L4 历史 · 跨区指针 |
 | [evidence/YUANLI-V1.2.0-PLUGIN-API.md](evidence/YUANLI-V1.2.0-PLUGIN-API.md) | 元力 QQ/KW 插件接口全解（私有 SVIP 中转） | 2026-08-12 复测该中转已失效，不集成 |
 
 ### 1.4 决策记录 `adr/`
@@ -70,7 +70,7 @@ archive/MUSICFREE-API-PLAN-REVIEW.md ──评审──▶ archive/MUSICFREE-API
                                                   ▼
                                    reference/API-REFERENCE.md（L1 现行接口契约）
 
-evidence/ETC-PLUGINS-ANALYSIS.md ──端点总表──▶ plan/KUWO-QQ-API-SERVER-PLAN.md 阶段 5.a（已复测集成）
+dev: docs/media/music/history/ETC-PLUGINS-ANALYSIS.md ──端点总表──▶ plan/KUWO-QQ-API-SERVER-PLAN.md 阶段 5.a（已复测集成）
 evidence/YUANLI-V1.2.0-PLUGIN-API.md ──情报──▶ 同上（复测失效，仅留档）
 
 reference/QUALITY-MATRIX.md ──音质映射──▶ reference/API-REFERENCE.md 对外 quality 参数
