@@ -159,7 +159,7 @@
 
 - **与 QQ 链的关键差异**：网易 l1 **没有** `[:2]` 截断（QQ 有，见 §1.4），9 项全跑，故网易侧的抗单点能力弱于表面印象但没有被削池。
 - `_parsewithxunjinluapi` 的 `REQUEST_KEYS` 由 1 把增至 2 把 base64 key（`charlespikachuc2tf…` 与新追加的 `charlespikachuc2st…`）——已计入 §8 第 7 行。
-- 网易出链仍走 `musicdl` 第三方链，带自定义 Cookie 时整链短路（返回 `MUSIC_QUALITIES[-1]` 空结果），与 [AGENTS.md](../AGENTS.md) 「Cookie 与第三方解析链互斥」不变量一致。
+- 网易出链仍走 `musicdl` 第三方链，带自定义 Cookie 时整链短路（返回 `MUSIC_QUALITIES[-1]` 空结果），与 [AGENTS.md](../../AGENTS.md) 「Cookie 与第三方解析链互斥」不变量一致。
 
 ---
 
@@ -237,7 +237,7 @@
 | 🧪 `HeishanMusicClient` | `www.163cn.cc`（承接 livepoo） | 新增；`/search.html?` + `/download/{id}.html?t=0|1`，站内链接指向 `https://pan.quark.cn/s/` 夸克网盘 | 🔐 **硬门槛**：无 `quark_parser_config.cookies` 直接 `assert` 抛错，模块无法实例化 |
 | 🧪 `GequkeMusicClient` | `www.gequke.com`（承接 liziyy） | 新增；`/search?s=` + POST `/api/music`，返回 MP3 + 歌词 | 🔐 无 quark cookie 仅能下 MP3，仅 **warning** 不阻断（比 heishan 软） |
 
-> 注：以上三者均只在 **musicdl 库直用**（`MusicClientBuilder`）路径可达，kwqq-api 的六源 adapter 不经过 `thirdpartysites` 模块，故对服务出链无影响。已同步修正 [examples/musicdlwebgui/config.py:108](../examples/musicdlwebgui/config.py#L108) 的源清单（提交 `3c3720b`；D1 模块化后该表已从 `app.py` 迁入 `config.py`）。
+> 注：以上三者均只在 **musicdl 库直用**（`MusicClientBuilder`）路径可达，kwqq-api 的六源 adapter 不经过 `thirdpartysites` 模块，故对服务出链无影响。已同步修正 [examples/musicdlwebgui/config.py:108](../../examples/musicdlwebgui/config.py#L108) 的源清单（提交 `3c3720b`；D1 模块化后该表已从 `app.py` 迁入 `config.py`）。
 
 ### 5.4 Apple Music（⬆️ v2.14.2 重构，上游修 #99/#87/#86）
 
