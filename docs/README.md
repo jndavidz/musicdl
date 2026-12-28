@@ -1,6 +1,6 @@
 # docs/ 全局索引
 
-> **分级**：L2 索引（本目录唯一全局索引）｜**状态**：现行｜**更新**：2026-12-21
+> **分级**：L2 索引（本目录唯一全局索引）｜**状态**：现行｜**更新**：2026-12-23
 > 本目录**只放两类内容**：**上游官方文档**（readthedocs 构建，见 `index.rst`，**不改、常拉取**）与**本仓自研工作文档**（按主题分设在子目录，不入 sphinx 构建）。
 > 上游文档保持原始命名与目录位置，本地零改动；自研文档按主题收拢到 `reference/` `plan/` `evidence/` `adr/` `archive/`。分级口径见 `dev: docs/doc-discipline.md`。
 > **新增 / 改名 / 迁移自研文档 → 同批更新本索引**；无 pointer 触达 = 不存在。条目 = 一句话定位（≤60 字）+ 状态；细节回正文读。
@@ -25,8 +25,9 @@
 
 | 文档 | 定位 | 状态 |
 |---|---|---|
-| [evidence/MUSIC-SOURCES-REGISTRY.md](evidence/MUSIC-SOURCES-REGISTRY.md) | 全部解析端点 / 凭证 / 密钥存活台账（含失效条目） | L1 权威 · 每次探测后更新状态列 |
+| [evidence/MUSIC-SOURCES-REGISTRY.md](evidence/MUSIC-SOURCES-REGISTRY.md) | kwqq-api 所用端点与凭证唯一权威列表（库内置 / 自行添加） | L1 权威 · 只写现状，无明文凭证 |
 | [evidence/KUWO-ZHENPIN-PROBE.md](evidence/KUWO-ZHENPIN-PROBE.md) | 酷我臻品匿名直出探测报告（mflac/kmgg 免会员免 Cookie） | L5 证据 · 2026-11-10 匿名 curl 复测 |
+| [evidence/SPEED-TEST-SOP.md](evidence/SPEED-TEST-SOP.md) | 测速与端点状态复核 SOP：service/media/parsers 口径、基线对比、调度结论 | L1 流程 · 现行 |
 | `dev: docs/media/music/history/ETC-PLUGINS-ANALYSIS.md` | 23 个 MusicFree 参考插件深度解析（已迁出本仓至 dev history，附新旧编号映射） | L4 历史 · 跨区指针 |
 | [evidence/YUANLI-V1.2.0-PLUGIN-API.md](evidence/YUANLI-V1.2.0-PLUGIN-API.md) | 元力 QQ/KW 插件接口全解（私有 SVIP 中转） | 2026-08-12 复测该中转已失效，不集成 |
 
@@ -51,6 +52,7 @@
 ## 2. 仓内相关目录
 
 - [../scripts/subsonic-poc/README.md](../scripts/subsonic-poc/README.md) — 已归档冻结的 Subsonic 门面 / DLNA 代理 POC
+- [../scripts/bench/README.md](../scripts/bench/README.md) — 只读测速/探测套件（service / media / parsers）
 
 ## 3. 上游（readthedocs · 勿动 · 常拉取）
 

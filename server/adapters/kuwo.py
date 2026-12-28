@@ -775,7 +775,7 @@ class KuwoAdapter(SourceAdapter):
         return {'page': page, 'is_end': (page - 1) * limit + len(songs) >= total,
                 'total': total, 'items': items, 'meta': meta}
 
-    '''MV（2026-11-06 现网实测，见 docs/evidence/MUSIC-SOURCES-REGISTRY.md §12.3）：
+    '''MV（2026-11-06 现网实测，见 docs/evidence/MUSIC-SOURCES-REGISTRY.md「外网端点 · 酷我」）：
        匿名网关 m.kuwo.cn/newh5app/wapi/**（www.kuwo.cn/api/** 对本机 IP 恒 "The request is illegal!"，
        Secret 复刻无效；wapi 前缀无需 Cookie/预热即可通过）。
 

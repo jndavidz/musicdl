@@ -43,7 +43,7 @@ XDG_STATE_HOME=$PWD/.state .venv/bin/python -m uvicorn server.app:app --host 127
 
 webgui 同构验证：`XDG_STATE_HOME=$PWD/.state uv run python examples/musicdlwebgui/app.py`（3004）起服务后跑 `examples/musicdlwebgui/tests/test_smoke.py http://127.0.0.1:3004`。
 **收工判据**：改动组件对应的离线 + live 默认档全 PASS；kugou/bilibili/passthrough 以 NAS 部署后 `--all` 全 PASS 为验收。
-**端点 / 协议探测脚本写进 `.state/`**（已 gitignore），不进版本库；Makefile 的 `install` / `publish` 是上游 PyPI 遗留，勿执行。
+**一次性端点/协议考古脚本写 `.state/`**（已 gitignore，不入库）；**规范化、可复用的测速脚本入 `scripts/bench/`**（规则见 `docs/evidence/SPEED-TEST-SOP.md`），含凭据脚本与原始日志仍禁止入库；Makefile 的 `install` / `publish` 是上游 PyPI 遗留，勿执行。
 
 ## 3. 关键不变量（违反会静默破坏解析链或行为契约）
 
@@ -71,6 +71,7 @@ webgui 同构验证：`XDG_STATE_HOME=$PWD/.state uv run python examples/musicdl
 | 想知道「为什么这么设计」 | `docs/plan/KUWO-QQ-API-SERVER-PLAN.md` |
 | 许可 / 分发 / 合规 | `repos: open-xiaoai/docs/plan/pending-followups/closed-md-202611.md` §许可澄清（2026-10-30 定案） |
 | 上游发版 / 例行同步 | `docs/plan/UPSTREAM-SYNC-SOP.md` |
+| 测速 / 端点状态复核 | `docs/evidence/SPEED-TEST-SOP.md`、`scripts/bench/README.md` |
 | 改 webgui | `examples/musicdlwebgui/README.md` |
 | 规划 API 消费方 / 服务强化 | `dev: docs/projects/MUSICDL/music-ecosystem-roadmap.md` |
 | 查「还剩什么 / 在等什么」 | `repos: open-xiaoai/docs/plan/pending-followups.md` MD 区（本仓已完成项已迁出） |
@@ -88,6 +89,6 @@ webgui 同构验证：`XDG_STATE_HOME=$PWD/.state uv run python examples/musicdl
 
 **其他**
 - 真实凭证 / Cookie / token 不进 git、不进聊天记录。
-- 端点 / 协议探测脚本与一次性实验落 `.state/`，不入库。
+- 一次性端点/协议考古实验落 `.state/`（不入库）；规范化测速脚本在 `scripts/bench/`；真实凭证/Cookie/token 与原始测速输出不入库、不进聊天。
 - 他人的未提交现场不混入自己的 commit；按文件精确 `git add`；落盘 → commit → push → 开 PR 四级独立授权。
 - 不得引用 `dev: handoff/` 下任何文件。
