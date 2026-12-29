@@ -202,8 +202,8 @@ CHAIN_WRAPPER = '_parsewiththirdpartapis'
 # BEGIN GENERATED: canonical quality fixtures (gen_quality_fixtures.py)
 QUALITY_FIXTURES = {'source': 'repos: musicfree-plugins/tools/verify/samples.json',
  'terminology_authority': 'dev: docs/media/music/platform-endpoints-and-methods.md「音质能力测评口径」',
- 'quality_tiers': ['128k', '192k', '320k', 'flac', 'hires', 'master', 'surround51'],
- 'verdicts': ['downgrade', 'exact', 'failed', 'fake_lossless', 'gated', 'trial', 'unstable'],
+ 'quality_tiers': ['low', '128k', '192k', '320k', 'flac', 'hires', 'master', 'surround51'],
+ 'verdicts': ['downgrade', 'encrypted', 'exact', 'failed', 'fake_lossless', 'gated', 'trial', 'unvalidated'],
  'canonical': {'qq': [{'id': '0039MnYb0qxYhV',
                        'title': '晴天',
                        'artist': '周杰伦',
